@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Claude Code vs Claude 桌面端 对比</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4ecf7 100%);
+    color: #1a1a1a;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  h1 {
+    font-size: 2.4rem;
+    color: #2d3748;
+    margin-bottom: 10px;
+  }
+  .subtitle { color: #718096; font-size: 1.05rem; }
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 50px;
+  }
+  @media (max-width: 768px) {
+    .cards { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border-top: 4px solid;
+    transition: transform 0.2s;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card.code { border-color: #6366f1; }
+  .card.desktop { border-color: #10b981; }
+  .card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 12px;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .code .badge { background: #6366f1; }
+  .desktop .badge { background: #10b981; }
+  .essence {
+    background: #f7fafc;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #4a5568;
+    margin-bottom: 18px;
+  }
+  ul { list-style: none; }
+  ul li {
+    padding: 8px 0;
+    padding-left: 24px;
+    position: relative;
+    color: #2d3748;
+    font-size: 0.95rem;
+  }
+  ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #10b981;
+    font-weight: bold;
+  }
+  ul.cons li::before { content: "✗"; color: #ef4444; }
+  .scene {
+    margin-top: 18px;
+    padding: 12px;
+    background: #fffaf0;
+    border-left: 3px solid #f6ad55;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: #744210;
+  }
+  table {
+    width: 100%;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border-collapse: collapse;
+  }
+  th, td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid #edf2f7;
+  }
+  th {
+    background: #2d3748;
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover { background: #f7fafc; }
+  .yes { color: #10b981; font-weight: 600; }
+  .no { color: #ef4444; font-weight: 600; }
+  .mid { color: #f59e0b; font-weight: 600; }
+  .tip {
+    margin-top: 40px;
+    background: #ebf8ff;
+    border-left: 4px solid #4299e1;
+    padding: 20px 25px;
+    border-radius: 8px;
+    color: #2c5282;
+  }
+  .tip h3 { margin-bottom: 10px; }
+  .tip p { line-height: 1.7; font-size: 0.95rem; }
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #a0aec0;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Claude Code vs Claude 桌面端</h1>
+    <p class="subtitle">在 Mac 上更好地使用 Claude 的两种姿势</p>
+  </header>
+
+  <div class="cards">
+    <div class="card code">
+      <h2>💻 VSCode 中的 Claude</h2>
+      <span class="badge">Claude Code (CLI / IDE)</span>
+      <div class="essence">
+        <strong>本质：</strong>面向开发者的命令行工具，你现在用的就是它。
+      </div>
+      <ul>
+        <li>直接读写本地文件与代码库</li>
+        <li>执行 bash、git、npm 等终端命令</li>
+        <li>跨文件理解整个项目结构</li>
+        <li>帮你写代码、调试、重构、提交</li>
+        <li>可在 VSCode / 终端中运行</li>
+      </ul>
+      <div class="scene">
+        <strong>适合：</strong>软件开发、自动化任务、操作本地文件
+      </div>
+    </div>
+
+    <div class="card desktop">
+      <h2>🖥️ Mac 桌面端 Claude</h2>
+      <span class="badge">Claude.ai Desktop App</span>
+      <div class="essence">
+        <strong>本质：</strong>对话式 AI 助手，相当于网页版的原生包装。
+      </div>
+      <ul>
+        <li>对话、写作、分析、翻译</li>
+        <li>上传 PDF / 图片做内容理解</li>
+        <li>界面简洁友好，开箱即用</li>
+        <li>支持快捷键全局唤起</li>
+      </ul>
+      <ul class="cons">
+        <li>无法直接访问本地文件系统</li>
+        <li>无法执行命令或操作代码库</li>
+      </ul>
+      <div class="scene">
+        <strong>适合：</strong>问答、写作、文档分析、日常助手
+      </div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>对比维度</th>
+        <th>Claude Code (VSCode)</th>
+        <th>桌面 App</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>能操作本地文件</td><td class="yes">✓ 是</td><td class="no">✗ 否</td></tr>
+      <tr><td>能执行终端命令</td><td class="yes">✓ 是</td><td class="no">✗ 否</td></tr>
+      <tr><td>适合写代码</td><td class="yes">强</td><td class="mid">一般</td></tr>
+      <tr><td>适合日常对话</td><td class="mid">可以</td><td class="yes">更方便</td></tr>
+      <tr><td>学习成本</td><td class="mid">稍高</td><td class="yes">低</td></tr>
+      <tr><td>多文件项目理解</td><td class="yes">✓ 强</td><td class="no">✗ 弱</td></tr>
+      <tr><td>文件 / 图片上传</td><td class="mid">通过路径</td><td class="yes">拖拽即可</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip">
+    <h3>💡 在 Mac 上的使用建议</h3>
+    <p>
+      <strong>开发工作</strong> → 用 Claude Code（终端或 VSCode），效率最高<br>
+      <strong>日常问答 / 写作</strong> → 用桌面 App 更顺手<br>
+      两者可以同时使用，<strong>互相补充</strong>，不是非此即彼。
+    </p>
+  </div>
+
+  <footer>
+    本页面由 Claude Code 生成 · 2026
+  </footer>
+</div>
+</body>
+</html>
